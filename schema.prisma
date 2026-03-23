@@ -1,0 +1,27 @@
+classDiagram
+    class Frog {
+        -frog_id: string
+        -name_tag: string
+        -image_path: string
+        -feature_path: string
+        -descriptors: numpy.ndarray
+        +load_features()
+    }
+
+    class FrogDatabase {
+        -db_path: string
+        -frogs: list~Frog~
+        +load_all_frogs()
+        +add_frog(frog: Frog)
+    }
+
+    class FrogIdentifier {
+        -orb: cv2.ORB
+        -matcher: cv2.BFMatcher
+        -confidence_threshold: int
+        +identify(query_image, list_of_frogs): Frog
+    }
+
+    FrogDatabase "1" -- "0..*" Frog : manages
+    FrogIdentifier ..> Frog : uses
+    FrogIdentifier ..> FrogDatabase : uses
